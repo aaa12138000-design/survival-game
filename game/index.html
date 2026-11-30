@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwood Vale — a survival game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #101a12;
+    height: 100%;
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    background: #5d7a3a;
+    image-rendering: auto;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+</div>
+<script>
+  // Fit the 1280x720 canvas into the window while keeping its ratio.
+  function fit() {
+    const c = document.getElementById('game');
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    c.style.width = Math.floor(1280 * scale) + 'px';
+    c.style.height = Math.floor(720 * scale) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
